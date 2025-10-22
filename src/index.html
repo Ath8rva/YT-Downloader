@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎥 YouTube Downloader</h1>
+            <p>Download videos and audio with quality selection</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="url-input-group">
+                    <input 
+                        type="text" 
+                        id="urlInput" 
+                        placeholder="Paste YouTube URL here..."
+                        class="url-input"
+                    >
+                    <button id="fetchBtn" class="fetch-btn">
+                        <span class="btn-text">Fetch Info</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="videoInfo" class="video-info hidden">
+                <div class="video-preview">
+                    <img id="thumbnail" class="thumbnail" alt="Video thumbnail">
+                    <div class="video-details">
+                        <h3 id="videoTitle"></h3>
+                        <p id="videoDuration"></p>
+                    </div>
+                </div>
+
+                <div class="download-options">
+                    <div class="option-group">
+                        <label for="formatSelect">Quality & Format:</label>
+                        <select id="formatSelect" class="format-select">
+                            <option value="">Select quality...</option>
+                        </select>
+                    </div>
+
+
+
+                    <div class="option-group">
+                        <label for="outputPath">Download Location:</label>
+                        <div class="path-input-group">
+                            <input 
+                                type="text" 
+                                id="outputPath" 
+                                placeholder="Select download folder..."
+                                readonly
+                                class="path-input"
+                            >
+                            <button id="browseBtn" class="browse-btn">Browse</button>
+                        </div>
+                    </div>
+
+                    <button id="downloadBtn" class="download-btn" disabled>
+                        <span class="btn-text">Download</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </div>
+
+                <div id="progressContainer" class="progress-container hidden">
+                    <div class="progress-info">
+                        <span id="progressText">Preparing download...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-details">
+                        <span id="downloadSpeed"></span>
+                        <span id="eta"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="status" class="status hidden"></div>
+        </main>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
